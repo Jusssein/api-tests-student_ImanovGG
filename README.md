@@ -47,10 +47,12 @@ TEST_FAVORITES_PASSWORD=other_password
   go test -v ./tests/scenarios/myAdvertisement/
 ```
 
-10. Тесты истории просмотров проверяют запись и очистку, лимит в пять объявлений и исчезновение удалённого объявления. Используйте разные тестовые аккаунты. Владелец объявления задаётся через `TEST_LOGIN`, зритель с пустой историей через `TEST_FAVORITES_LOGIN`.
+## Недавно просмотренные
 
-```powershell
-go test -v -count=1 ./tests/scenarios/recentlyViewed
+Для сценариев нужны два разных тестовых аккаунта. В `.env.override` укажите `TEST_LOGIN` и `TEST_PASSWORD` для владельца объявлений, а также `TEST_RECENTLY_VIEWED_LOGIN` и `TEST_RECENTLY_VIEWED_PASSWORD` для пользователя, историю которого можно очищать. Сценарии создают и удаляют собственные объявления.
+
+```bash
+go test -count=1 -v ./tests/scenarios/recentlyViewed
 ```
 
 ## Логирование

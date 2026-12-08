@@ -31,7 +31,7 @@ func (s *TestSuite) SetupSuite() {
 	base.SetupSuite()
 	base.Precondition("Авторизация тестового зрителя и владельца объявления")
 	t := s.T()
-	s.viewer = auth.Login(t, os.Getenv("TEST_FAVORITES_LOGIN"), os.Getenv("TEST_FAVORITES_PASSWORD"))
+	s.viewer = auth.Login(t, os.Getenv("TEST_RECENTLY_VIEWED_LOGIN"), os.Getenv("TEST_RECENTLY_VIEWED_PASSWORD"))
 	s.owner = auth.Login(t, os.Getenv("TEST_LOGIN"), os.Getenv("TEST_PASSWORD"))
 	require.NotEmpty(t, s.viewer.Token, "В ответе авторизации зрителя отсутствует токен")
 	require.NotEmpty(t, s.owner.Token, "В ответе авторизации владельца отсутствует токен")
