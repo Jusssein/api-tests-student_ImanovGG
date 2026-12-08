@@ -47,6 +47,14 @@ TEST_FAVOURITES_PASSWORD=other_password
   go test -v ./tests/scenarios/myAdvertisement/
 ```
 
+## Недавно просмотренные
+
+Для сценариев нужны два разных тестовых аккаунта. В `.env.override` укажите `TEST_LOGIN` и `TEST_PASSWORD` для владельца объявлений, а также `TEST_RECENTLY_VIEWED_LOGIN` и `TEST_RECENTLY_VIEWED_PASSWORD` для пользователя, историю которого можно очищать. Сценарии создают и удаляют собственные объявления.
+
+```bash
+go test -count=1 -v ./tests/scenarios/recentlyViewed
+```
+
 ## Логирование
 
 Для включения логирования request/response в консоль: выставьте переменную окружения `DEBUG=true` в
