@@ -91,6 +91,7 @@ func (s *TestSuite) recordView(advertisementID string) {
 	recentlyViewed.RecordView(s.T(), s.viewer.Token, advertisementID)
 }
 
+// Записываем просмотр и проверяем через GET, что объявление появилось, а после очистки история пуста.
 func (s *TestSuite) TestRecordAndClearHistory() {
 	t := s.T()
 	adID, _ := s.createAdvertisement()
@@ -107,6 +108,7 @@ func (s *TestSuite) TestRecordAndClearHistory() {
 	require.Zero(t, len(recentlyViewed.GetRecentlyViewed(t, s.viewer.Token)), "История должна быть пуста")
 }
 
+// Просматриваем шесть объявлений и проверяем, что в истории остались пять последних.
 func (s *TestSuite) TestHistoryKeepsFiveLatestAdvertisements() {
 	t := s.T()
 
@@ -128,6 +130,7 @@ func (s *TestSuite) TestHistoryKeepsFiveLatestAdvertisements() {
 		"В истории должны остаться пять последних просмотренных объявлений")
 }
 
+// Удаляем просмотренное объявление и проверяем, что оно исчезло из истории.
 func (s *TestSuite) TestDeletedAdvertisementDisappearsFromHistory() {
 	t := s.T()
 	adID, deleteAdvertisement := s.createAdvertisement()
