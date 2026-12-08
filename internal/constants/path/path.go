@@ -8,4 +8,5 @@ const (
 	AdvertisementPhotosPath  = "/advertisements/%s/photos"
 	FavoritesPath            = "/favorites"
 	FavoritePath             = "/favorites/%s"
+	RecentlyViewedPath       = "/recently-viewed"
 )

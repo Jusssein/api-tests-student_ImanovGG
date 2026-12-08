@@ -30,8 +30,8 @@ TEST_PASSWORD=your_password
 
 Также потребуется
 ```
-TEST_FAVOURITES_LOGIN=other_login
-TEST_FAVOURITES_PASSWORD=other_password
+TEST_FAVORITES_LOGIN=other_login
+TEST_FAVORITES_PASSWORD=other_password
 ```
 Это необходимо для тестирования избранного. Аккаунты должны различаться
 
@@ -45,6 +45,12 @@ TEST_FAVOURITES_PASSWORD=other_password
 
 ```bash
   go test -v ./tests/scenarios/myAdvertisement/
+```
+
+10. Тесты истории просмотров проверяют запись и очистку, лимит в пять объявлений и исчезновение удалённого объявления. Используйте разные тестовые аккаунты. Владелец объявления задаётся через `TEST_LOGIN`, зритель с пустой историей через `TEST_FAVORITES_LOGIN`.
+
+```powershell
+go test -v -count=1 ./tests/scenarios/recentlyViewed
 ```
 
 ## Логирование
