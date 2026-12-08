@@ -81,7 +81,7 @@ func (s *TestSuite) TestCreateAdvertisementEmptyRequiredData() {
 		Title:       utils.RandomString(32),
 		Description: utils.RandomString(32),
 		Price:       utils.RandomFloat32(1, 1000000),
-		Quantity:    int32(utils.RandomInt(0, 100)),
+		Quantity:    int32(utils.RandomInt(1, 100)),
 		Photos:      []models.PhotoFile{utils.RandomPhoto(utils.RandomString(12))},
 	}
 	s.Run("Проверяем, что объявление без заголовка не создастся", func() {
@@ -184,7 +184,7 @@ func (s *TestSuite) TestCreateAdvertisementUnauthorized() {
 		Title:       utils.RandomString(titleLengthLimit + 1),
 		Description: utils.RandomString(32),
 		Price:       utils.RandomFloat32(1, 1000000),
-		Quantity:    int32(utils.RandomInt(0, 100)),
+		Quantity:    int32(utils.RandomInt(1, 100)),
 		Photos:      []models.PhotoFile{utils.RandomPhoto(utils.RandomString(12))},
 	}
 	s.Run("Проверяем, что пустой токен выдаст ошибку авторизации", func() {

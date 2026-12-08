@@ -18,6 +18,8 @@ import (
 	"github.com/stretchr/testify/suite"
 )
 
+const fixtureRequestInterval = 300 * time.Millisecond
+
 type TestSuite struct {
 	suite.Suite
 	viewer              authModels.LoginOkResponse
@@ -63,6 +65,8 @@ func (s *TestSuite) createAdvertisement() (string, func()) {
 	t := s.T()
 	t.Helper()
 
+	// Разносим запросы к стенду при массовом создании и удалении объявлений.
+	time.Sleep(fixtureRequestInterval)
 	ad := advertisementCreating.CreateTestAdvertisement(&s.Suite, s.owner.Token)
 	require.NotEmpty(t, ad.Id, "В ответе создания объявления отсутствует ID")
 
@@ -147,6 +151,7 @@ func (s *TestSuite) TestDeletedAdvertisementDisappearsFromHistory() {
 }
 
 func cleanupStatus(request func() *http.Response) int {
+	time.Sleep(fixtureRequestInterval)
 	for attempt := 0; ; attempt++ {
 		response := request()
 		_ = response.Body.Close()

@@ -15,7 +15,7 @@ func CreateTestAdvertisement(s *suite.Suite, token string) models.Advertisement 
 			Title:       utils.RandomString(32),
 			Description: utils.RandomString(32),
 			Price:       utils.RandomFloat32(1, 1000000),
-			Quantity:    int32(utils.RandomInt(0, 100)),
+			Quantity:    int32(utils.RandomInt(1, 100)),
 			Photos:      []models.PhotoFile{utils.RandomPhoto(utils.RandomString(12))},
 		}
 		ad = advertisement.CreateAdvertisement(s.T(), token, req)

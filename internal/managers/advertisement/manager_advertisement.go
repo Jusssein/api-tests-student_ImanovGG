@@ -3,6 +3,7 @@ package advertisement
 import (
 	"encoding/json"
 	"io"
+	"net/http"
 	"testing"
 
 	client "api-tests-template/internal/client/http/advertisement"
@@ -12,8 +13,11 @@ import (
 )
 
 func CreateAdvertisement(t *testing.T, token string, request models.CreateAdvertisementRequest) models.Advertisement {
+	t.Helper()
+
 	raw := client.HttpCreateAdvertisement(t, token, request)
 	defer raw.Body.Close()
+	require.Equalf(t, http.StatusCreated, raw.StatusCode, "POST /advertisement returned Content-Type %q", raw.Header.Get("Content-Type"))
 	body, err := io.ReadAll(raw.Body)
 	require.NoError(t, err)
 
