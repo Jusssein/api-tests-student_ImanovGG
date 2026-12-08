@@ -3,6 +3,7 @@ package recentlyViewed
 import (
 	"encoding/json"
 	"io"
+	"mime"
 	"net/http"
 	"os"
 	"slices"
@@ -17,6 +18,7 @@ import (
 	"api-tests-template/internal/managers/advertisement"
 	"api-tests-template/internal/managers/advertisement/models"
 	"api-tests-template/internal/managers/auth"
+	errorModels "api-tests-template/internal/managers/error/models"
 	"api-tests-template/internal/utils"
 	base "api-tests-template/tests"
 )
@@ -32,6 +34,8 @@ func login(t *testing.T, prefix string) string {
 
 func loginOwnerAndViewer(t *testing.T) (string, string) {
 	t.Helper()
+	require.NotEmpty(t, os.Getenv("TEST_LOGIN"), "Укажите TEST_LOGIN для владельца объявлений")
+	require.NotEmpty(t, os.Getenv("TEST_RECENTLY_VIEWED_LOGIN"), "Укажите TEST_RECENTLY_VIEWED_LOGIN для просмотра объявлений")
 	require.False(t, strings.EqualFold(os.Getenv("TEST_LOGIN"), os.Getenv("TEST_RECENTLY_VIEWED_LOGIN")), "Нужны два разных тестовых аккаунта")
 	return login(t, "TEST"), login(t, "TEST_RECENTLY_VIEWED")
 }
@@ -42,6 +46,13 @@ func postView(t *testing.T, token string, body map[string]string) *http.Response
 		ContentType("application/json").JSON(body).Expect(t).End().Response
 }
 
+func requireJSON(t *testing.T, resp *http.Response) {
+	t.Helper()
+	mediaType, _, err := mime.ParseMediaType(resp.Header.Get("Content-Type"))
+	require.NoError(t, err)
+	require.Equal(t, "application/json", mediaType)
+}
+
 func assertStatus(t *testing.T, resp *http.Response, status int) {
 	t.Helper()
 	defer resp.Body.Close()
@@ -50,6 +61,13 @@ func assertStatus(t *testing.T, resp *http.Response, status int) {
 	require.Equalf(t, status, resp.StatusCode, "Ответ API: %s", body)
 	if status == http.StatusNoContent {
 		require.Empty(t, body)
+		return
+	}
+	if status >= http.StatusBadRequest {
+		requireJSON(t, resp)
+		var apiError *errorModels.ErrorResponse
+		require.NoError(t, json.Unmarshal(body, &apiError))
+		require.NotNil(t, apiError, "Ожидается объект ErrorResponse")
 	}
 }
 
@@ -63,6 +81,7 @@ func historyIDs(t *testing.T, token string) []string {
 	resp := apiRunner.GetRunner().Auth(token).Create().Get(historyPath).Expect(t).End().Response
 	defer resp.Body.Close()
 	require.Equal(t, http.StatusOK, resp.StatusCode)
+	requireJSON(t, resp)
 	var list models.AdvertisementsList
 	require.NoError(t, json.NewDecoder(resp.Body).Decode(&list))
 	require.NotNil(t, list.Items, "Ожидается массив items")
